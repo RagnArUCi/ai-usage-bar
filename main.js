@@ -28,6 +28,8 @@ const { ensureAutoLaunch, setAutoLaunch, isEnabled } = require('./src/autoLaunch
 const { checkForUpdate } = require('./src/updateCheck');
 
 const IS_MAC = process.platform === 'darwin';
+// Color de la paleta de estado para "hace falta que actues".
+const ATENCION = '#ec835a';
 const PANEL_WIDTH = 320;
 const PANEL_MARGIN = 8;
 const UPDATE_POLL_MS = 6 * 60 * 60 * 1000;
@@ -121,16 +123,28 @@ function updateTray(payload) {
   const pct = primary ? primary.pct : null;
   const sevColor = primary ? payload.palette.severity[primary.severity] : null;
 
+  // Cuando un proveedor necesita que el usuario actue (sesion caducada, falta
+  // de licencia), su numero deja de poder actualizarse — pero seguia
+  // mostrandose limpio, indistinguible de un dato al dia. La barra lo delata
+  // sin tener que abrir el panel ni pasar el raton.
+  //
+  // Un fallo pasajero (red, 429) no se marca: se resuelve solo.
+  const atencion = !!(sel && sel.needsAction);
   if (IS_MAC) {
-    tray.setTitle(pct === null ? ' -' : ` ${pct}%`);
+    if (pct === null) tray.setTitle(' -');
+    else tray.setTitle(atencion ? ` ${pct}%!` : ` ${pct}%`);
   } else {
-    tray.setImage(percentIcon(pct === null ? '-' : String(pct), sevColor));
+    tray.setImage(percentIcon(pct === null ? '-' : String(pct), atencion ? ATENCION : sevColor));
   }
 
   // El tooltip resume todos los proveedores, no solo el visible.
   const parts = payload.providers.map((p) => {
     if (!p.available) return `${p.name}: sin configurar`;
     if (!p.primary) return `${p.name}: cargando`;
+    // El motivo importa: un numero que no se puede actualizar debe decirlo.
+    if (p.needsLogin) return `${p.name}: ${p.primary.pct} % · sesion caducada`;
+    if (p.needsAction) return `${p.name}: ${p.primary.pct} % · requiere atencion`;
+    if (p.status === 'stale') return `${p.name}: ${p.primary.pct} % · no reciente`;
     return `${p.name}: ${p.primary.pct} %`;
   });
   tray.setToolTip(parts.length ? parts.join(' · ') : 'Sin proveedores detectados');

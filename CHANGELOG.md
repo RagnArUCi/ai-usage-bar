@@ -1,5 +1,19 @@
 # Registro de cambios
 
+## v1.2.0 — 2026-09-07
+
+- **Los límites acotados por modelo se nombran solos.** La API de Claude
+  devuelve ahora un `weekly_scoped` cuyo modelo viene en
+  `scope.model.display_name`, y la app mostraba el `kind` en crudo ("weekly
+  scoped"). La etiqueta se construye desde ese campo — "Semana · Fable" —, así
+  que un modelo nuevo aparece con su nombre correcto sin tocar la app.
+- **La barra delata un proveedor que requiere atención.** Mostraba el
+  porcentaje idéntico con la sesión viva o caducada: el aviso solo existía en
+  el tooltip y en el panel, así que un dato de horas atrás tenía aspecto de
+  recién leído. Ahora el título lleva `!` en macOS, el icono pasa al color de
+  atención en Windows y Linux, y el tooltip dice el motivo por proveedor. Un
+  fallo pasajero no se marca: se resuelve solo.
+
 ## v1.1.1 — 2026-08-20
 
 - Marcas oficiales de Gemini (estrella de cuatro puntas) y Kiro (fantasma) en

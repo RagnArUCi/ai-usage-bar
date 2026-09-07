@@ -31,8 +31,32 @@ function clampPct(v) {
   return Math.max(0, Math.min(100, Math.round(v)));
 }
 
-function labelFor(kind) {
-  return LABELS[kind] || String(kind || 'Límite').replace(/_/g, ' ');
+/**
+ * La API nombra el modelo de un límite acotado en `scope.model.display_name`
+ * (por ejemplo `weekly_scoped` con scope Fable). Construir la etiqueta desde
+ * ahí, y no desde una tabla fija, hace que un modelo nuevo aparezca con su
+ * nombre correcto sin tocar la app — que es la misma razón por la que se lee
+ * el array `limits[]` en vez de los campos sueltos.
+ */
+function labelFor(limit) {
+  const kind = limit && limit.kind;
+  if (LABELS[kind]) return LABELS[kind];
+
+  const ventana = String(kind || '').startsWith('weekly')
+    ? 'Semana'
+    : String(kind || '').startsWith('session')
+      ? 'Sesión'
+      : null;
+
+  const modelo =
+    limit && limit.scope && limit.scope.model && limit.scope.model.display_name;
+  if (modelo) return ventana ? `${ventana} · ${modelo}` : String(modelo);
+
+  // Sin scope: al menos traducir la ventana en vez de mostrar el kind crudo.
+  if (ventana && String(kind).includes('_')) {
+    return `${ventana} · ${String(kind).split('_').slice(1).join(' ')}`;
+  }
+  return String(kind || 'Límite').replace(/_/g, ' ');
 }
 
 function parseLimits(data) {
@@ -44,11 +68,12 @@ function parseLimits(data) {
       out.push({
         kind: l.kind || 'unknown',
         group: l.group || l.kind || 'unknown',
-        label: labelFor(l.kind),
+        label: labelFor(l),
         sublabel: SUBLABELS[l.kind] || null,
         pct: clampPct(l.percent),
         severity: l.severity || 'normal',
         resetsAt: l.resets_at || null,
+        scope: l.scope || null,
       });
     }
   }
@@ -65,7 +90,7 @@ function parseLimits(data) {
       out.push({
         kind,
         group: kind === 'session' ? 'session' : 'weekly',
-        label: labelFor(kind),
+        label: labelFor({ kind }),
         sublabel: SUBLABELS[kind] || null,
         pct: clampPct(b.utilization),
         severity: 'normal',
