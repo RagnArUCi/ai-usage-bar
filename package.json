@@ -1,7 +1,7 @@
 {
   "name": "ai-usage-bar",
-  "version": "1.2.0",
-  "description": "Muestra el consumo de tus planes de IA (Claude, Gemini, Kiro) en la barra de menú de macOS y en la bandeja de Windows y Linux.",
+  "version": "1.3.0",
+  "description": "Muestra el consumo de tus planes de IA (Claude, Gemini, Kiro, Codex) en la barra de menú de macOS y en la bandeja de Windows y Linux.",
   "main": "main.js",
   "author": "RagnArTheVikings",
   "license": "MIT",
