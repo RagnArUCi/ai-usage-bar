@@ -56,6 +56,10 @@ const ACTIVITY_PATHS = {
     { p: '.kiro/sessions', recursive: true },
     { p: '.aws/sso/cache/kiro-auth-token.json', recursive: false },
   ],
+  codex: [
+    { p: '.codex/sessions', recursive: true },
+    { p: '.codex/auth.json', recursive: false },
+  ],
 };
 
 class Poller extends EventEmitter {

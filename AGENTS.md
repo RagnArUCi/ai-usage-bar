@@ -75,7 +75,7 @@ documentar el contrato en `docs/providers/<id>.md`.
 module.exports = {
   id: 'miproveedor',
   name: 'Mi Proveedor',
-  glyph: 'bars',                 // 'sunburst' | 'gemini' | 'ghost' | 'bars'
+  glyph: 'bars',                 // 'sunburst' | 'gemini' | 'ghost' | 'codex' | 'bars'
   hint: 'Qué tiene que hacer el usuario para configurarlo.',
   async detect() { /* SOLO disco. Sin red. Rápido. */ },
   async fetch() {
@@ -91,7 +91,7 @@ module.exports = {
 - `severity`: si la API la reporta, respétala. Si no, `severityFor(pct)` de
   `src/providers/severity.js`. **No** la importes de `index.js`: ese módulo
   importa los proveedores, y la dependencia circular deja la función a medias.
-- `detect()` no hace red porque corre al arrancar, para los tres proveedores.
+- `detect()` no hace red porque corre al arrancar, para todos los proveedores.
 - Añade el proveedor a `ACTIVITY_PATHS` en `src/poller.js` si su CLI deja
   rastro local al usarse; así se consulta seguido solo cuando el número puede
   moverse.
@@ -134,6 +134,12 @@ conservando el matiz. No lo saltes.
 `nextDateReset` en segundos. Y trae un `daysUntilReset` que llega en 0 aunque
 el reinicio sea dentro de once días: no te fíes de campos derivados, calcula
 desde el timestamp.
+
+**Codex no renueva su token desde aquí.** Codex rota el refresh token y
+escribe `auth.json` bajo su propio cerrojo; renovar en paralelo deja a uno de
+los dos con un refresh token gastado y cierra la sesión de Codex. Se lee el
+access token (dura ~10 días, Codex lo renueva al usarse) y si caducó se pide
+abrir Codex. Detalle en `docs/providers/codex.md`.
 
 **Las marcas de los proveedores son monocromas a propósito.** Heredan
 `currentColor` para teñirse en claro, en oscuro y sobre la pastilla

@@ -16,7 +16,7 @@ body:
     id: servicio
     attributes:
       label: Servicio
-      placeholder: "Cursor, Codex, z.ai…"
+      placeholder: "Cursor, z.ai, MiniMax…"
     validations:
       required: true
   - type: textarea

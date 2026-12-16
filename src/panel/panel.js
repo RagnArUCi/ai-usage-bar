@@ -105,10 +105,39 @@ const SHAPES = {
   },
 };
 
+// Nube festoneada de Codex: ocho puntos sobre un círculo unidos por arcos que
+// abomban hacia fuera, con los lóbulos de arriba a los lados como en la marca.
+const CODEX_CLOUD =
+  'M8 2.15 A2.45 2.45 0 0 1 12.17 3.88 A2.45 2.45 0 0 1 13.9 8.05 ' +
+  'A2.45 2.45 0 0 1 12.17 12.22 A2.45 2.45 0 0 1 8 13.95 ' +
+  'A2.45 2.45 0 0 1 3.83 12.22 A2.45 2.45 0 0 1 2.1 8.05 ' +
+  'A2.45 2.45 0 0 1 3.83 3.88 A2.45 2.45 0 0 1 8 2.15 Z';
+
+// Cada máscara necesita un id único: hay una marca por pastilla en el DOM.
+let maskSeq = 0;
+
+/**
+ * Codex: la nube con el `>_` calado. El calado son trazos con extremos
+ * redondeados, que no se pueden expresar con evenodd como los ojos de Kiro;
+ * por eso va en una máscara, que deja ver el fondo de la pastilla igual.
+ */
+function codexGlyph(svg) {
+  const id = `codex-cut-${++maskSeq}`;
+  const mask = svgEl('mask', { id, maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: 16, height: 16 });
+  mask.appendChild(svgEl('rect', { x: 0, y: 0, width: 16, height: 16, fill: 'white' }));
+  const cut = { stroke: 'black', 'stroke-width': '1.3', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', fill: 'none' };
+  mask.appendChild(svgEl('polyline', { points: '5.1,6.1 6.4,8.05 5.1,10', ...cut }));
+  mask.appendChild(svgEl('line', { x1: 8.5, y1: 10, x2: 10.9, y2: 10, ...cut }));
+  svg.appendChild(mask);
+  svg.appendChild(svgEl('path', { d: CODEX_CLOUD, fill: 'currentColor', mask: `url(#${id})` }));
+}
+
 /** Marca de cada proveedor. */
 function buildGlyph(kind) {
   const svg = svgEl('svg', { viewBox: '0 0 16 16', 'aria-hidden': 'true' });
-  if (SHAPES[kind]) {
+  if (kind === 'codex') {
+    codexGlyph(svg);
+  } else if (SHAPES[kind]) {
     svg.appendChild(
       svgEl('path', {
         d: SHAPES[kind].d,

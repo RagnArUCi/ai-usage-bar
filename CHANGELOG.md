@@ -1,5 +1,15 @@
 # Registro de cambios
 
+## v1.3.0 — 2026-12-16
+
+- **Codex** como cuarto proveedor, verificado contra un plan ChatGPT Plus.
+  Lee la sesión que guarda Codex (`~/.codex/auth.json`, la app o el CLI) y
+  muestra la ventana de 5 horas y la semanal con el porcentaje que calcula el
+  servidor. El token no se renueva desde la app, para no pisar la rotación que
+  hace Codex y cerrarle la sesión: si caduca, se pide abrir Codex.
+- Marca de Codex en la rejilla: la nube festoneada con el `>_` calado, como
+  silueta monocroma igual que las demás.
+
 ## v1.2.0 — 2026-09-07
 
 - **Los límites acotados por modelo se nombran solos.** La API de Claude

@@ -44,7 +44,7 @@ body:
     id: proveedor
     attributes:
       label: Proveedor afectado
-      options: [Claude, Gemini, Kiro, Varios, Ninguno o no aplica]
+      options: [Claude, Gemini, Kiro, Codex, Varios, Ninguno o no aplica]
   - type: textarea
     id: captura
     attributes:

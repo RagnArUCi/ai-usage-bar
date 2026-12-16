@@ -12,6 +12,7 @@ con lo que devuelve la API.
 | Claude | Verificado | [claude.md](claude.md) |
 | Gemini | Verificado | [gemini.md](gemini.md) |
 | Kiro | Verificado | [kiro.md](kiro.md) |
+| Codex | Verificado | [codex.md](codex.md) |
 
 ## Proveedores descartados o pendientes
 
@@ -19,11 +20,6 @@ con lo que devuelve la API.
 ninguna API pública. Existe un endpoint interno que usan los editores, sin
 documentar ni garantías de estabilidad. Preferimos no tener el proveedor a
 tener una barra que se rompa sin avisar.
-
-**Codex — pendiente de verificar.** El endpoint existe
-(`POST https://chatgpt.com/backend-api/wham/usage`, leyendo el token de
-`~/.codex/auth.json`), pero no lo hemos comprobado contra una sesión real del
-CLI. No se añade hasta poder verlo funcionar.
 
 **Cursor, z.ai, MiniMax — pendientes.** Sin cuenta con la que verificar sus
 endpoints.

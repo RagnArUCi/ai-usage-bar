@@ -14,13 +14,13 @@ Al hacer clic se abre un panel con una pastilla por proveedor: cambias entre ell
 | **Claude** | Verificado | Sesión de Claude Code (Llavero o `~/.claude/.credentials.json`) → endpoint oficial de uso. Sesión de 5 h y semanal, con la severidad que calcula el propio servidor. |
 | **Gemini** | Verificado | Sesión del CLI de Gemini (`~/.gemini/oauth_creds.json`) → cuota de Gemini Code Assist. Un medidor por modelo (Pro, Flash, Flash Lite), con reinicio diario. |
 | **Kiro** | Verificado | Sesión de IAM Identity Center que Kiro guarda en la caché de AWS SSO → `GetUsageLimits` de CodeWhisperer. Créditos consumidos del plan, con reinicio mensual y detalle del exceso si lo hay. |
+| **Codex** | Verificado | Sesión de ChatGPT que guarda Codex (`~/.codex/auth.json`, la app o el CLI) → endpoint de uso de Codex. Ventana de 5 h y semanal, con el porcentaje que calcula el servidor. El token no se renueva desde aquí: lo hace Codex al usarse. |
 
 **La regla de la casa: si no se puede leer el consumo real de un proveedor, no se muestra un número.** La pastilla aparece atenuada, sin barra, y el panel explica qué falta para configurarlo. Nunca se rellena con estimaciones.
 
 ### Por qué no están otros
 
 - **Copilot** — GitHub no expone la cuota de *premium requests* en ninguna API pública. Solo existe un endpoint interno que usan los editores, sin documentar ni garantías.
-- **Codex** — el endpoint existe (`chatgpt.com/backend-api/wham/usage`, leyendo `~/.codex/auth.json`), pendiente de verificarlo contra una sesión real del CLI.
 - **Cursor, z.ai, MiniMax** — pendientes de poder verificar sus endpoints contra una cuenta real. Añadir uno es escribir un módulo (ver más abajo), no tocar la app.
 
 ### Cuando un proveedor rechaza la consulta
@@ -87,7 +87,7 @@ Un módulo en `src/providers/` con esta forma, y registrarlo en `src/providers/i
 module.exports = {
   id: 'miproveedor',
   name: 'Mi Proveedor',
-  glyph: 'bars',                  // 'sunburst' | 'gemini' | 'ghost' | 'bars'
+  glyph: 'bars',                  // 'sunburst' | 'gemini' | 'ghost' | 'codex' | 'bars'
   hint: 'Qué hacer para configurarlo.',
   async detect() { /* solo disco, sin red */ },
   async fetch() {

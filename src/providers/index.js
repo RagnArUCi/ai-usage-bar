@@ -4,7 +4,7 @@
 //
 //   id        identificador estable (se usa en ficheros y ajustes)
 //   name      nombre visible
-//   glyph     marca geométrica para la rejilla del panel
+//   glyph     marca del proveedor para la rejilla del panel
 //   detect()  -> Promise<boolean>   ¿está configurado en esta máquina?
 //              Solo mira el disco: nunca hace red.
 //   fetch()   -> Promise<{limits:[…]} | {error, retryable, retryAfterMs?}>
@@ -20,8 +20,9 @@ const { severityFor } = require('./severity');
 const claude = require('./claude');
 const gemini = require('./gemini');
 const kiro = require('./kiro');
+const codex = require('./codex');
 
-const PROVIDERS = [claude, gemini, kiro];
+const PROVIDERS = [claude, gemini, kiro, codex];
 
 function byId(id) {
   return PROVIDERS.find((p) => p.id === id) || null;
